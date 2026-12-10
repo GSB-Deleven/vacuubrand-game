@@ -1,15 +1,64 @@
 # 🧪 Professor Vacuumus
 
+> **Stand geprüft:** 2026-12-10, README gegen die Dateien im Repo abgeglichen (Geräte-Tests stehen noch aus, siehe unten)
+> **Status:** läuft (2026-12-10): Online-Test auf GitHub Pages, Download-Version als Vorabversion 0.9.2 (Release)
+
 **Deutsch** · [English](README.en.md) · 🇫🇷 Le jeu existe aussi en français.
 
-### Das VACUUBRAND Messespiel: Besucher an den Stand holen, Produkte zeigen, Kontakte sammeln
+## Kurz erklärt
+
+Professor Vacuumus ist ein kurzes Computerspiel für den Messestand von VACUUBRAND. Besucher spielen 2 Minuten lang einen Laborprofessor mit einer Saugpistole. Dabei lernen sie fünf VACUUBRAND Pumpen kennen und hinterlassen ihre Kontaktdaten, wenn sie das möchten. Am Stand läuft es ohne Internet auf einem Laptop oder Tablet. Zum Ausprobieren gibt es eine Online-Version.
+
+## So sieht es aus
+
+![Titelbild von Professor Vacuumus](docs/screenshots/de/01-titel.png)
+
+So hängen die Teile zusammen:
+
+```mermaid
+flowchart LR
+    A["Spiel-Dateien<br>(index.html, js/, css/)"] --> B["Browser<br>(Windows, Mac, iPad, Raspberry Pi)"]
+    B --> C["Besucher spielt<br>eine Runde (2 Min.)"]
+    C --> D["Anmeldung und Punkte<br>im Browser-Speicher des Geräts"]
+    D --> E["Admin-Bereich:<br>Export als CSV"]
+    C --> F["QR-Code am Ende:<br>Ansprechpartner des Landes"]
+```
+
+## Steckbrief
+
+| | |
+|---|---|
+| Art | Browsergame (Webseite) für Messestände, auch als App auf dem Tablet |
+| Läuft wo | Messe-Version: auf dem Gerät, per Doppelklick auf `index.html` oder die Start-Datei, ohne Internet. Online-Test: GitHub Pages |
+| Adresse | Online-Test <https://gsb-deleven.github.io/vacuubrand-game/>, Tablet-Messe-Version <https://gsb-deleven.github.io/vacuubrand-game/?messe>, Downloads auf der [Release-Seite](https://github.com/GSB-Deleven/vacuubrand-game/releases) |
+| Technik | reines JavaScript, HTML und CSS auf einer Zeichenfläche. Kein Framework, kein Build-Schritt. Einzige fremde Bibliothek: `js/lib/qrcode.js` (MIT-Lizenz) |
+| Sprachen | Deutsch, Englisch, Französisch (Länder CH, DE, UK/IE, FR) |
+| Daten | Anmeldungen und Punkte bleiben im Browser-Speicher des Geräts. Export als CSV im Admin-Bereich. Im Online-Test gibt es nur einen Spitznamen |
+| Zugangsdaten | Admin-PIN in `js/config.js` (Eintrag `adminPin`), vor dem Einsatz ändern. Für die `@claude`-Automatik gibt es ein Geheimnis in den GitHub-Einstellungen des Repos (Settings, Secrets and variables, Actions). Werte stehen nie im Repo |
+| Version | 0.9.2, Vorabversion (`version` in `js/config.js`) |
+| Kosten | keine Lizenzen, keine Abos |
+
+## So benutzt du es
+
+**Zum Ausprobieren:**
+
+1. Online-Link öffnen: <https://gsb-deleven.github.io/vacuubrand-game/>.
+2. Land und Sprache wählen (Flagge antippen, dann den grossen **START**-Knopf).
+3. Spitznamen eingeben, die Anleitung lesen und die Runde spielen (Tastatur, Gamepad, Joystick oder Touch; die Tasten zeigt die Anleitungsseite im Spiel).
+
+**Am Messestand:**
+
+1. Auf der [Release-Seite](https://github.com/GSB-Deleven/vacuubrand-game/releases) die Datei `Professor-Vacuumus-v….zip` laden und entpacken.
+2. Die Start-Datei doppelklicken: `▶ START Windows.bat`, `▶ START Mac.command` oder `▶ START Linux + Raspberry Pi.sh`.
+3. Mit **Strg + Shift + A** (Tablet: 3 Sekunden aufs Logo) den Admin-Bereich öffnen, Messename, Rundenzeit und PIN einstellen.
+4. Nach der Messe im Admin-Bereich die Kontakte als CSV exportieren.
+
+Die ausführliche Schritt-für-Schritt-Anleitung fürs Standpersonal: [ANLEITUNG.md](ANLEITUNG.md).
 
 [![Online testen](https://img.shields.io/badge/🧪_Online_testen-f9b000?style=for-the-badge)](https://gsb-deleven.github.io/vacuubrand-game/)
 [![Anleitung](https://img.shields.io/badge/📖_Anleitung_Standpersonal-46648c?style=for-the-badge)](ANLEITUNG.md)
 [![Ideen & Feedback](https://img.shields.io/badge/💬_Ideen_&_Feedback-4f8fcf?style=for-the-badge)](https://github.com/GSB-Deleven/vacuubrand-game/discussions)
 [![Aufgaben](https://img.shields.io/github/issues/GSB-Deleven/vacuubrand-game?label=Aufgaben&style=for-the-badge&color=7be07b)](https://github.com/GSB-Deleven/vacuubrand-game/issues)
-
-![Titelbild von Professor Vacuumus](docs/screenshots/de/01-titel.png)
 
 > [!NOTE]
 > **🧪 Online testen: [gsb-deleven.github.io/vacuubrand-game](https://gsb-deleven.github.io/vacuubrand-game/)**
@@ -32,24 +81,88 @@
 >
 > </details>
 
-## Inhalt
+## So prüfst du, ob es läuft
 
-- [Worum geht's?](#-worum-gehts)
-- [Was bringt das VACUUBRAND?](#-was-bringt-das-vacuubrand)
-- [So läuft eine Runde](#%EF%B8%8F-so-läuft-eine-runde)
-- [Fünf Labore, fünf Pumpen](#-fünf-labore-fünf-pumpen)
-- [Drei Sprachen, vier Länder](#-drei-sprachen-vier-länder)
-- [Was alles drin ist](#-was-alles-drin-ist)
-- [Bestenliste, Leads und Datenschutz](#-bestenliste-leads-und-datenschutz)
-- [Herunterladen](#%EF%B8%8F-herunterladen)
-- [Was es braucht und wo es läuft](#-was-es-braucht-und-wo-es-läuft)
-- [Anpassbar für jede Messe](#%EF%B8%8F-anpassbar-für-jede-messe)
-- [Nächste Schritte bis zur Messe](#-nächste-schritte-bis-zur-messe)
-- [Weiterlesen und mitmachen](#-weiterlesen-und-mitmachen)
+- Der Titelbildschirm erscheint (Professor mit Demo im Hintergrund), danach die Länderwahl mit den Flaggen für CH, DE, UK und FR.
+- Eine Runde startet nach 3, 2, 1 und endet nach 2 Minuten mit Ergebnis, Medaillen und QR-Code.
+- Im Admin-Bereich steht die Versionsnummer klein auf der Seite. Sie muss zur Release-Seite passen.
+- Die QR-Codes lassen sich auf der Prüfseite ansehen: <https://gsb-deleven.github.io/vacuubrand-game/qr/>.
 
----
+## Wenn es kaputt ist
 
-## 🎯 Worum geht's?
+| Symptom | Ursache | Lösung |
+|---|---|---|
+| Mac meldet «nicht geöffnet» | macOS fragt beim ersten Start einmal nach | Rechtsklick auf `▶ START Mac.command`, **Öffnen**, nochmals **Öffnen** |
+| Bestenliste ist leer, obwohl vorher gespielt wurde | Anderer Browser oder andere Start-Datei: Die Daten liegen pro Browser | Immer mit derselben Start-Datei starten (steht im Kopf von `▶ START Mac.command`) |
+| Tablet zeigt eine alte Version | Der Offline-Speicher hat die alten Dateien behalten | Neue Version laden. Als Entwickler bei jeder Änderung `VERSION` in `sw.js` erhöhen |
+| Gamepad-Knöpfe falsch | Anderes Gerät als erwartet | Im Admin-Bereich **Controller einrichten** |
+| Raspberry Pi startet nicht ins Spiel | Autostart nicht eingerichtet | [raspberry-pi/README.md](raspberry-pi/README.md) |
+| QR-Code für UK führt ins Leere | Die Seite braucht `/gb`, nicht `/uk` | Link in `js/config.js` prüfen (`contactUrl` des Landes) |
+| Text wird abgeschnitten oder Zeichen fehlen | Die Pixelschrift kennt nicht alle Zeichen | Texte kurz halten, nur bekannte Zeichen nutzen (siehe [TECHNIK.md](TECHNIK.md)) |
+| Mehr Hilfe | | [TECHNIK.md](TECHNIK.md), Abschnitt «Testen und Fehlersuche» |
+
+## Nachbauen ohne KI
+
+Was du brauchst: einen Computer mit Browser (Chrome, Edge oder Safari) und einen Texteditor. Zum Veröffentlichen zusätzlich ein GitHub-Konto. Installieren musst du nichts, es gibt keinen Build-Schritt.
+
+1. Das Repo als ZIP herunterladen (auf GitHub grüner Knopf **Code**, dann **Download ZIP**) und entpacken. Oder per Terminal:
+
+   ```bash
+   git clone https://github.com/GSB-Deleven/vacuubrand-game.git
+   cd vacuubrand-game
+   ```
+
+2. Das Spiel starten: Die Datei `index.html` im Browser öffnen (Doppelklick). Das ist schon alles, es läuft ohne Server.
+3. Eigene Einstellungen ändern: `js/config.js` im Texteditor öffnen (Messename, Rundenzeit, PIN, Links der QR-Codes), speichern, Browser neu laden (F5).
+4. Texte ändern: alle Spieltexte stehen in `js/i18n.js` in drei Sprachen. Jeder neue Text kommt in allen drei Sprachen hinein und in [TEXTE.md](TEXTE.md).
+5. Neue Spieldatei hinzugefügt oder geändert? In `index.html` und in `sw.js` (Liste `FILES`) eintragen und `VERSION` in `sw.js` erhöhen, sonst behalten Tablets die alte Version.
+6. Online stellen (GitHub Pages): eigenes Repo anlegen, Dateien hochladen, unter Settings, Pages die Quelle «Deploy from a branch», Zweig `main`, Ordner `/ (root)` wählen. Die Datei `.nojekyll` gehört ins Repo.
+7. Download-ZIP erstellen: auf GitHub unter Actions den Workflow **Release erstellen** starten und die Versionsnummer eintragen (z. B. `v0.9.3`). Er baut aus den Dateien das ZIP.
+8. Weitere Rezepte (neue Sprache, neues Level, Tests): [TECHNIK.md](TECHNIK.md), Abschnitt «Anpassen: Kochrezepte».
+
+## Begriffe
+
+| Wort | Bedeutung |
+|---|---|
+| Lead | ein Kontakt eines Interessenten (Name, Firma, E-Mail), der sich am Stand angemeldet hat |
+| Admin-Bereich | geschützte Seite für das Standpersonal mit Export und Einstellungen |
+| PWA | Webseite, die sich wie eine App auf den Home-Bildschirm legen lässt und offline läuft |
+| Service Worker (`sw.js`) | Hilfsprogramm im Browser, das die Dateien für den Offline-Betrieb zwischenspeichert |
+| GitHub Pages | Gratis-Webhosting von GitHub für die Online-Version |
+| Release | veröffentlichte Download-Version (ZIP) auf GitHub |
+| CSV | einfache Tabellendatei, die Excel öffnen kann |
+| Kiosk-Modus | Vollbild ohne Menüs, wie am Arcade-Automaten |
+| `?messe` | Anhang am Link, der online die volle Stand-Version einschaltet |
+
+## Aufbau des Repos
+
+| Ort | Inhalt |
+|---|---|
+| `index.html` | Einstiegsseite, lädt alle Skripte |
+| `js/` | Spielcode: `config.js` (Einstellungen), `i18n.js` (Texte), `game.js`, `level.js`, `entities.js`, `scenes.js`, `ui.js`, `input.js`, `touch.js`, `sound.js`, `sprites.js`, `storage.js`; `lib/qrcode.js` (fremde Bibliothek) |
+| `css/style.css` | Aussehen von Anmeldung und Admin-Bereich |
+| `assets/` | Logo und App-Symbole |
+| `qr/` | Prüfseite und Bilder der QR-Codes |
+| `raspberry-pi/` | Start und Autostart für Raspberry Pi und Arcade-Automat |
+| `▶ START …` | Start-Dateien für Windows, Mac und Linux/Raspberry Pi |
+| `sw.js`, `manifest.webmanifest` | Offline-Betrieb und «Zum Home-Bildschirm» |
+| `daten/` | Beispieldaten mit erfundenen Personen (im Admin-Bereich über «Referenzdaten laden (Test)» ladbar) |
+| `docs/screenshots/` | Bilder für die Anleitungen (Beispieldaten), `docs/wiki/` Wiki-Seiten |
+| `ANLEITUNG.md`, `GUIDE.en.md` | Anleitung fürs Standpersonal (DE, EN) |
+| `TECHNIK.md`, `TEXTE.md`, `RELEASE_NOTES.md` | Technik-Handbuch, alle Spieltexte, Text der Download-Version |
+| `.github/` | Automatiken (Release, `@claude`, Portal), Vorlagen |
+| `CLAUDE.md` | Regeln für die KI-Assistenz |
+
+## Verlauf und Links
+
+- Änderungen je Version: [RELEASE_NOTES.md](RELEASE_NOTES.md) und die [Release-Seite](https://github.com/GSB-Deleven/vacuubrand-game/releases) (einen eigenen Changelog gibt es nicht).
+- Offene Aufgaben: [Issues](https://github.com/GSB-Deleven/vacuubrand-game/issues), Überblick in den Epics #2 (Messe-bereit), #3 (GitHub einrichten), #4 (Ideen).
+- Das Wiki ist noch nicht angelegt (Issue #15), die Wiki-Texte liegen schon in `docs/wiki/`.
+- Zentraler Index aller KI-Arbeiten (privat): Repo `GSB-Deleven/ki-doku`.
+
+## Mehr über das Spiel
+
+### 🎯 Worum geht's?
 
 Professor Vacuumus ist ein kurzes Jump'n'Run im Stil der alten Nintendo-Spiele. Ein verrückter Laborprofessor mit wilden orangen Haaren räumt mit seiner Saugpistole das Labor auf. Auf dem Rücken trägt er eine VACUUBRAND Pumpe, und die wird im Lauf der Runde immer stärker.
 
@@ -59,7 +172,7 @@ Vor dem Spielen melden sich die Besucher mit Namen, Firma und E-Mail an. Wer die
 
 ---
 
-## 💡 Was bringt das VACUUBRAND?
+### 💡 Was bringt das VACUUBRAND?
 
 | | |
 |---|---|
@@ -71,7 +184,7 @@ Vor dem Spielen melden sich die Besucher mit Namen, Firma und E-Mail an. Wer die
 
 ---
 
-## 🕹️ So läuft eine Runde
+### 🕹️ So läuft eine Runde
 
 <table>
 <tr>
@@ -110,7 +223,7 @@ Vor dem Spielen melden sich die Besucher mit Namen, Firma und E-Mail an. Wer die
 
 ---
 
-## 🧪 Fünf Labore, fünf Pumpen
+### 🧪 Fünf Labore, fünf Pumpen
 
 | Level | Pumpe | Anwendung im Spiel |
 |---|---|---|
@@ -139,7 +252,7 @@ Die Plattformen im Spiel sind **VACUU·LAN** Leitungen, und die **VACUU·VIEW ex
 
 ---
 
-## 🌍 Drei Sprachen, vier Länder
+### 🌍 Drei Sprachen, vier Länder
 
 Das Spiel läuft auf **Deutsch, Englisch und Französisch** (Wunsch des UK-Teams). Vor jeder Runde wählen die Besucher ihr Land und ihre Sprache. Das passt für internationale Messen:
 
@@ -157,7 +270,7 @@ Das Spiel läuft auf **Deutsch, Englisch und Französisch** (Wunsch des UK-Teams
 
 ---
 
-## ⭐ Was alles drin ist
+### ⭐ Was alles drin ist
 
 🔋 **Stärkere Pumpen.** Jede neue Pumpe hat mehr Reichweite und mehr Saugkraft.
 
@@ -177,7 +290,7 @@ Das Spiel läuft auf **Deutsch, Englisch und Französisch** (Wunsch des UK-Teams
 
 ---
 
-## 🏆 Bestenliste, Leads und Datenschutz
+### 🏆 Bestenliste, Leads und Datenschutz
 
 **Bestenliste und Preise**
 
@@ -201,7 +314,7 @@ Das Spiel läuft auf **Deutsch, Englisch und Französisch** (Wunsch des UK-Teams
 
 ---
 
-## ⬇️ Herunterladen
+### ⬇️ Herunterladen
 
 Die fertige Version zum Herunterladen: **[Professor Vacuumus, neueste Version](https://github.com/GSB-Deleven/vacuubrand-game/releases)**
 
@@ -213,7 +326,7 @@ Details und Hilfe, falls etwas nicht startet: [ANLEITUNG.md](ANLEITUNG.md#2-heru
 
 ---
 
-## 💻 Was es braucht und wo es läuft
+### 💻 Was es braucht und wo es läuft
 
 | | |
 |---|---|
@@ -244,7 +357,7 @@ Auf Touch-Geräten erscheinen automatisch Bildschirm-Tasten: links ◀ ▶ zum L
 
 ---
 
-## ⚙️ Anpassbar für jede Messe
+### ⚙️ Anpassbar für jede Messe
 
 - Messename auf dem Startbildschirm (z. B. „ILMAC 2026“)
 - Rundenzeit
@@ -260,7 +373,7 @@ Messename, Rundenzeit, PIN, Preise, Sprachen und „Nur Spitzname“ gehen direk
 
 ---
 
-## ✅ Nächste Schritte bis zur Messe
+### ✅ Nächste Schritte bis zur Messe
 
 1. 🔒 Einwilligungstext mit dem Datenschutz abstimmen
 2. 🎁 Preise festlegen (Tagespreis und Hauptpreis)
@@ -270,7 +383,7 @@ Messename, Rundenzeit, PIN, Preise, Sprachen und „Nur Spitzname“ gehen direk
 
 ---
 
-## 📚 Weiterlesen und mitmachen
+### 📚 Weiterlesen und mitmachen
 
 | | |
 |---|---|
